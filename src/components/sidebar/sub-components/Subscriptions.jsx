@@ -36,15 +36,17 @@ export default function Subscriptions() {
       <Text as="h2" className={classes.subscriptionListHeading}>
         Subscriptions
       </Text>
-      {subscriptions?.items?.map((item) => (
-        <Link to={`channels/${item.snippet.resourceId.channelId}`}>
-          <div className={classes.subscriptionListItem} key={item.id}>
-            {/* <img src="" alt="" /> */}
-
-            <Text>{item.snippet.title}</Text>
-          </div>
-        </Link>
-      ))}
+      {subscriptions?.items?.map((item) => {
+        const { snippet } = item;
+        return (
+          <Link to={`channels/${snippet.resourceId.channelId}`}>
+            <div className={classes.subscriptionListItem} key={item.id}>
+              <img className="w-12 h-12 rounded-full" src={snippet.thumbnails.default.url} alt={snippet.title} />
+              <Text>{snippet.title}</Text>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

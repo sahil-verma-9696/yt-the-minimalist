@@ -7,6 +7,9 @@ const defaultValue = {
   subscriptions: {},
   subscriptionsError: null,
   subscriptionsLoading: false,
+  profile: null,
+  profileError: null,
+  profileLoading: false,
 };
 
 // creating context

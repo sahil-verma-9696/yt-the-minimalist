@@ -4,13 +4,13 @@ import Sidebar from "../components/sidebar/Sidebar";
 
 function PrimaryLayout() {
   return (
-    <>
+    <div title="primary-layout" className="max-w-screen overflow-hidden box-border">
       <Navbar />
       <div className="flex">
         <Sidebar />
         <Outlet />
       </div>
-    </>
+    </div>
   );
 }
 

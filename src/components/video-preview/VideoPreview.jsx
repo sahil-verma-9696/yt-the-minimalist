@@ -3,15 +3,15 @@ import useYTAPICall from "../../hooks/useYTAPICall";
 import useAppStore from "../../hooks/useAppStore";
 import { Link } from "react-router";
 
-export default function VideoPreview({ video }) {
+export default function VideoPreview({ channel }) {
   const { isUserAuthenticated } = useAppStore();
   const { error, loading, response } = useYTAPICall({
     isUserAuthenticated,
-    storageKey: `activities-${video?.kind}-${video?.snippet?.resourceId.channelId}`,
+    storageKey: `activities-${channel?.kind}-${channel?.snippet?.resourceId.channelId}`,
     path: "/activities",
     params: {
       part: "snippet,contentDetails",
-      channelId: video?.snippet?.resourceId.channelId,
+      channelId: channel?.snippet?.resourceId.channelId,
     },
   });
 
@@ -42,58 +42,54 @@ export default function VideoPreview({ video }) {
 
   const activities = response?.items || [];
 
-  return (
-    <div className="p-4">
-      <h2 className="text-xl font-semibold mb-4 text-white">
-        Latest Uploads from{" "}
-        <span className="text-indigo-400">
-          {activities[0]?.snippet?.channelTitle || "Channel"}
-        </span>
-      </h2>
+  
 
-      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {activities.map((activity) => {
-          const { snippet, contentDetails } = activity;
-          const videoId = contentDetails?.upload?.videoId;
-          const thumbnail = snippet?.thumbnails?.medium?.url;
-          const title = snippet?.title;
-          const publishedAt = new Date(snippet?.publishedAt).toLocaleDateString(
-            "en-IN",
-            { day: "numeric", month: "short", year: "numeric" }
-          );
-          return (
-            <Link
-              key={videoId}
-              to={`/videos/${videoId}`}
-              className="relative group bg-neutral-900 rounded-2xl shadow-md overflow-hidden hover:scale-[1.02] hover:shadow-lg transition-all duration-300 border border-neutral-800"
-            >
-              
-              <div className="relative">
+  return (
+    <div className="w-full">
+      {activities.map((activity) => {
+        const { snippet, contentDetails } = activity;
+        const videoId = contentDetails?.upload?.videoId;
+        const thumbnail = snippet?.thumbnails?.high?.url;
+        const title = snippet?.title;
+        const publishedAt = new Date(snippet?.publishedAt).toLocaleDateString(
+          "en-IN",
+          { day: "numeric", month: "short", year: "numeric" }
+        );
+        return (
+          <Link
+            title="video-preview"
+            key={videoId}
+            to={`/videos/${videoId}`}
+            className="w-full aspect-video"
+          >
+            <div className="relative">
               <span className="dark:bg-white text-black absolute top-2 right-2 px-2 py-1 text-xs rounded-md">
                 {snippet?.type}
               </span>
-                <img
-                  src={thumbnail}
-                  alt={title}
-                  className="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-200"
-                />
-                <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-xs rounded-md text-gray-300">
-                  {publishedAt}
-                </div>
+              <img
+                src={thumbnail}
+                alt={title}
+                className="w-full object-cover group-hover:opacity-90 transition-opacity duration-200 aspect-video"
+              />
+              <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-xs rounded-md text-gray-300">
+                {publishedAt}
               </div>
+            </div>
 
-              <div className="p-4">
-                <h3 className="text-white text-sm font-semibold mb-1 line-clamp-2">
+            <div className="p-4 flex">
+              <img className="rounded-full w-12 aspect-square" src={channel.snippet.thumbnails.default.url} alt="" />
+              <div>
+                <h3 className="text-sm font-semibold mb-1 line-clamp-2">
                   {title}
                 </h3>
                 <p className="text-gray-400 text-xs">
                   {snippet?.channelTitle || "Unknown Channel"}
                 </p>
               </div>
-            </Link>
-          );
-        })}
-      </div>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

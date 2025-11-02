@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppStore } from "../context/app-store";
 import useCheckAuthenticity from "../hooks/useCheckAuthenticity";
 import useYTAPICall from "../hooks/useYTAPICall";
+import useGoogleUserProfile from "../hooks/useGoogleUserProfile";
 
 const AppStoreProvider = ({ children }) => {
   // all app central states and logics here
@@ -12,6 +13,14 @@ const AppStoreProvider = ({ children }) => {
 
   // custom hooks
   useCheckAuthenticity(isUserAuthenticated, setIsUserAuthenticated);
+
+  const {
+    error: profileError,
+    loading: profileLoading,
+    profile,
+  } = useGoogleUserProfile({
+    isUserAuthenticated,
+  });
 
   const {
     response: subscriptions,
@@ -34,6 +43,9 @@ const AppStoreProvider = ({ children }) => {
     subscriptions,
     subscriptionsError,
     subscriptionsLoading,
+    profile,
+    profileError,
+    profileLoading,
   };
   return (
     <AppStore.Provider value={contextValues}>{children}</AppStore.Provider>

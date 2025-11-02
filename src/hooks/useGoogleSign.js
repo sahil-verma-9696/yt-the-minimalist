@@ -18,7 +18,14 @@ export default function useGoogleSign() {
           );
           setIsUserAuthenticated(true);
         },
-        scope: "https://www.googleapis.com/auth/youtube.readonly",
+        scope: [
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/youtube",
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/youtube.download",
+        ].join(" "),
         prompt: "select_account",
         error_callback: () => {
           setIsUserAuthenticated(false);

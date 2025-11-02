@@ -10,7 +10,7 @@ function useStyles(params) {
   };
   return {
     classes: {
-      button: `${className} bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded-full cursor-pointer ${RADIUS[radius]} `,
+      button: `${className} bg-slate-500 hover:bg-slate-700 dark:text-white font-bold py-2 px-4 rounded-full cursor-pointer ${RADIUS[radius]} `,
     },
     stylesObj: {
       button: { ...style },

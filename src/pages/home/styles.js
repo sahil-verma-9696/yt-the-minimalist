@@ -1,7 +1,7 @@
 export function useStyle() {
   const styles = {
     classes: {
-      homePage: [""].join(" "),
+      homePage: ["flex-1"].join(" "),
     },
     styleObj: {},
   };

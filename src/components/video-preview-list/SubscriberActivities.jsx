@@ -3,7 +3,7 @@ import useAppStore from "../../hooks/useAppStore";
 import VideoPreview from "../video-preview/VideoPreview";
 import Text from "../text/Text";
 
-export default function VideoPreviewList() {
+export default function SubscriberActivities() {
   const { subscriptions, subscriptionsLoading, subscriptionsError } =
     useAppStore();
 
@@ -23,9 +23,9 @@ export default function VideoPreviewList() {
     );
   }
   return (
-    <div>
+    <div title="subscriber-video-preview-list" className="w-[60%] mx-auto">
       {subscriptions?.items?.map((item) => {
-        return <VideoPreview key={item.id} video={item} />;
+        return <VideoPreview key={item.id} channel={item} />;
       })}
     </div>
   );

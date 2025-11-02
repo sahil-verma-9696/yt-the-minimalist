@@ -1,4 +1,4 @@
-import VideoPreviewList from "../../components/video-preview-list/VideoPreviewList";
+import SubscriberActivities from "../../components/video-preview-list/SubscriberActivities";
 import { useStyle } from "./styles";
 
 function HomePage() {
@@ -6,8 +6,8 @@ function HomePage() {
   const { classes } = styles;
 
   return (
-    <div className={classes.homePage}>
-      <VideoPreviewList />
+    <div title="home-page" className={classes.homePage}>
+      <SubscriberActivities />
     </div>
   );
 }

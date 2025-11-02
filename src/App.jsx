@@ -9,6 +9,7 @@ import ChannelDetailsPage from "./pages/channel-details/ChannelDetails";
 import AppStoreProvider from "./providers/AppStoreProvider";
 import SecondryLayout from "./layouts/secondry";
 import VideoPage from "./pages/play-video/VideoPage";
+import HomePageProvider from "./providers/HomePageProvider";
 
 function App() {
   // on page load check authenticity
@@ -46,7 +47,11 @@ function App() {
       children: [
         {
           index: true,
-          element: <HomePage />,
+          element: (
+            <HomePageProvider>
+              <HomePage />
+            </HomePageProvider>
+          ),
         },
         {
           path: "popular",
