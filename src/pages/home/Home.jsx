@@ -1,4 +1,4 @@
-import SubscriberActivities from "../../components/video-preview-list/SubscriberActivities";
+import SubscriberActivities from "../../components/subscriber-activities/SubscriberActivities";
 import { useStyle } from "./styles";
 
 function HomePage() {

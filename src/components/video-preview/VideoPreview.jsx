@@ -1,23 +1,25 @@
 import React from "react";
 import useYTAPICall from "../../hooks/useYTAPICall";
 import useAppStore from "../../hooks/useAppStore";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 
 export default function VideoPreview({ channel }) {
+  const { q } = useParams();
   const { isUserAuthenticated } = useAppStore();
   const { error, loading, response } = useYTAPICall({
     isUserAuthenticated,
-    storageKey: `activities-${channel?.kind}-${channel?.snippet?.resourceId.channelId}`,
-    path: "/activities",
+    storageKey: `search-results`,
+    path: "/search",
     params: {
-      part: "snippet,contentDetails",
-      channelId: channel?.snippet?.resourceId.channelId,
+      part: "snippet",
+      q: q || "self help books",
+      type: "video",
     },
   });
 
   if (loading)
     return (
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 animate-pulse">
+      <div className="grid gap-4 grid-cols-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 animate-pulse">
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
@@ -42,10 +44,8 @@ export default function VideoPreview({ channel }) {
 
   const activities = response?.items || [];
 
-  
-
   return (
-    <div className="w-full">
+    <>
       {activities.map((activity) => {
         const { snippet, contentDetails } = activity;
         const videoId = contentDetails?.upload?.videoId;
@@ -76,8 +76,12 @@ export default function VideoPreview({ channel }) {
               </div>
             </div>
 
-            <div className="p-4 flex">
-              <img className="rounded-full w-12 aspect-square" src={channel.snippet.thumbnails.default.url} alt="" />
+            <div className="py-2 flex justify-start gap-2">
+              {/* <img
+                className="rounded-full w-12 h-12 aspect-square shrink-0"
+                src={channel.snippet.thumbnails.default.url}
+                alt=""
+              /> */}
               <div>
                 <h3 className="text-sm font-semibold mb-1 line-clamp-2">
                   {title}
@@ -90,6 +94,6 @@ export default function VideoPreview({ channel }) {
           </Link>
         );
       })}
-    </div>
+    </>
   );
 }

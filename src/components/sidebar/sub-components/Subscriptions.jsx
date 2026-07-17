@@ -3,6 +3,7 @@ import { useStyle } from "../style";
 import useAppStore from "../../../hooks/useAppStore";
 import Text from "../../text/Text";
 import { Link } from "react-router";
+import { UserX, VideoOff } from "lucide-react";
 
 export default function Subscriptions() {
   const styles = useStyle();
@@ -27,7 +28,12 @@ export default function Subscriptions() {
         <Text as="h2" className={classes.subscriptionListHeading}>
           Subscriptions
         </Text>
-        <Text>{subscriptionsError?.msg || "Something went wrong"}</Text>
+        <div className="w-full h-full flex flex-col justify-center items-center">
+          <UserX className="text-violet-800" size={40} />
+          <Text className="text-violet-600 font-semibold text-sm w-30 text-center">
+            {subscriptionsError?.msg || "Something went wrong"}
+          </Text>
+        </div>
       </div>
     );
   }
@@ -41,7 +47,11 @@ export default function Subscriptions() {
         return (
           <Link to={`channels/${snippet.resourceId.channelId}`}>
             <div className={classes.subscriptionListItem} key={item.id}>
-              <img className="w-12 h-12 rounded-full" src={snippet.thumbnails.default.url} alt={snippet.title} />
+              <img
+                className="w-12 h-12 rounded-full"
+                src={snippet.thumbnails.default.url}
+                alt={snippet.title}
+              />
               <Text>{snippet.title}</Text>
             </div>
           </Link>

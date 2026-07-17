@@ -1,3 +1,4 @@
+import cn from "../../utils/cn";
 import useStyles from "./style";
 
 function Button(props) {
@@ -8,7 +9,7 @@ function Button(props) {
     ...rest,
   });
   return (
-    <button style={stylesObj.button} className={classes.button} {...rest}>
+    <button style={stylesObj.button} className={cn(classes.button)} {...rest}>
       {children}
     </button>
   );

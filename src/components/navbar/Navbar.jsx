@@ -46,6 +46,12 @@ export default function Navbar() {
         </Text>
       </Link>
 
+      <input
+        className="py-2 px-0 placeholder:text-slate-500 dark:placeholder:text-violet-400 dark:border-violet-500 border-b outline-0 focus:border-b-2 w-120 dark:text-white"
+        type="text"
+        placeholder="Search on YouTube via Minimalist"
+      />
+
       {/* ✅ Logged-in user */}
       {isUserAuthenticated && profile && (
         <div className="relative profile-menu">
